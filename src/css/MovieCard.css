@@ -1,0 +1,135 @@
+
+.movie-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  border-radius: 12px;
+  overflow: hidden;
+  background-color: #1b1b1b;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  cursor: pointer;
+}
+
+.movie-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.5);
+}
+
+.movie-poster {
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  background-color: #000;
+  position: relative;
+  overflow: hidden;
+}
+
+.movie-poster img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.movie-card:hover .movie-poster img {
+  transform: scale(1.05);
+}
+
+
+.movie-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  justify-content: flex-end;
+  align-items: flex-start;
+  padding: 0.8rem;
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.85));
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.movie-card:hover .movie-overlay {
+  opacity: 1;
+}
+
+
+.favorite-btn {
+  background-color: rgba(255, 255, 255, 0.15);
+  border: none;
+  border-radius: 50%;
+  color: #fff;
+  font-size: 1.4rem;
+  padding: 0.5rem;
+  width: 42px;
+  height: 42px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: background-color 0.25s ease, transform 0.2s ease;
+}
+
+.favorite-btn:hover {
+  background-color: rgba(255, 255, 255, 0.3);
+  transform: scale(1.1);
+}
+
+.favorite-btn.active {
+  color: #ff4b5c;
+}
+
+
+.movie-info {
+  padding: 1rem;
+  color: #f0f0f0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  background-color: #111;
+  flex: 1;
+}
+.movie-info {
+  padding: 1rem;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  position: relative;
+  background-color: #111;
+  color: #fff;
+  border-top: 1px solid #333;
+  overflow: hidden;
+  transition: all 0.3s ease-in-out;
+}
+
+.movie-description {
+  font-size: 0.9rem;
+  color: #ccc;
+  margin-top: 5px;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;  /* Show only 3 lines initially */
+  line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  transition: all 0.3s ease-in-out;
+  max-height: 4.5em;
+}
+
+.movie-rating {
+  font-weight: bold;
+  color: gold;
+  margin-top: 0.25rem;
+}
+
+/* Hover Effect — expand description smoothly */
+.movie-card:hover .movie-info {
+  background-color: #000;
+  overflow-y: auto;
+  max-height: 300px;
+}
+
+.movie-card:hover .movie-description {
+  -webkit-line-clamp: unset;
+  line-clamp: unset;
+  max-height: none;
+}
+
